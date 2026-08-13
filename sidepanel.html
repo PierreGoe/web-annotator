@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Annota</title>
+    <style>
+      :root {
+        --ink: #1e2340;
+        --amber: #ffc94d;
+        --accent: #6c5dd3;
+        --accent-dark: #5a4bc2;
+        --bg: #f7f7fb;
+        --card: #ffffff;
+        --border: #e7e7f0;
+        --text: #1b1e2b;
+        --text-muted: #6b7280;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px 12px;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        flex-shrink: 0;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .brand-name {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .brand-tagline {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      #page-info {
+        padding: 10px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+      }
+      #page-title {
+        font-weight: 600;
+        font-size: 12.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #page-url {
+        font-size: 11px;
+        color: var(--text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      main {
+        padding: 14px 16px;
+      }
+      .empty {
+        text-align: center;
+        color: var(--text-muted);
+        padding: 30px 10px;
+        font-size: 12.5px;
+      }
+      .empty-icon {
+        font-size: 26px;
+        margin-bottom: 8px;
+        opacity: 0.6;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(20, 22, 40, 0.03);
+      }
+      .card.lost {
+        opacity: 0.6;
+        border-style: dashed;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 7px;
+      }
+      .badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 2px 7px;
+        border-radius: 20px;
+        color: white;
+      }
+      .priority-tag {
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .lost-badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 2px 7px;
+        border-radius: 20px;
+        background: #f3e8e8;
+        color: #b45454;
+      }
+      .card-title {
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      .quote {
+        font-style: italic;
+        color: #71758a;
+        font-size: 12px;
+        margin-bottom: 6px;
+        line-height: 1.4;
+      }
+      .quote mark {
+        background: rgba(255, 201, 77, 0.55);
+        color: inherit;
+        font-style: normal;
+        border-radius: 2px;
+      }
+      .note {
+        margin-bottom: 6px;
+        white-space: pre-wrap;
+      }
+      .replacement {
+        display: flex;
+        gap: 6px;
+        align-items: flex-start;
+        background: #f2effa;
+        color: var(--accent-dark);
+        border-radius: 7px;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+      }
+      button {
+        border: none;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.ghost {
+        background: #f0f0f7;
+        color: var(--text);
+      }
+      button.danger {
+        background: #fdecec;
+        color: #dc2626;
+      }
+      button.primary {
+        background: var(--accent);
+        color: white;
+      }
+      button.primary:disabled {
+        background: #cfc9ec;
+        cursor: not-allowed;
+      }
+      #export-bar {
+        margin-top: 4px;
+        display: flex;
+        gap: 8px;
+      }
+      #storage-usage {
+        margin-top: 10px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      #support-link {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        text-align: center;
+      }
+      #support-link a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+      #support-link a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg class="logo" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="22" rx="6" fill="#1E2340" />
+        <rect x="-3" y="14.5" width="30" height="6.4" rx="2.4" fill="#FFC94D" transform="rotate(-7 12 17.5)" />
+        <text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#ffffff">A</text>
+      </svg>
+      <div class="brand">
+        <span class="brand-name">Annota</span>
+        <span class="brand-tagline" data-i18n="brandTagline">Annotez le web, exportez pour l'IA</span>
+      </div>
+    </header>
+    <div id="page-info">
+      <div id="page-title">—</div>
+      <div id="page-url" data-i18n="pageInfoDefaultUrl">Ouvrez une page web pour commencer</div>
+    </div>
+    <main>
+      <div id="list" class="empty" data-i18n="loading">Chargement…</div>
+      <div id="export-bar">
+        <button id="export-page" class="primary" data-i18n="exportButton">Exporter cette page (JSON)</button>
+      </div>
+      <div id="storage-usage"></div>
+      <div id="support-link">
+        ☕ <a href="https://paypal.me/pierregoe" target="_blank" rel="noopener" data-i18n="supportLinkText">Soutenir Annota</a>
+      </div>
+    </main>
+    <script src="lib/i18n.js"></script>
+    <script src="lib/constants.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
